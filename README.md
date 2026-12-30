@@ -79,6 +79,19 @@ documentation/ Installation and project documentation
 
 [3. Install the NavBridge](documentation/INSTALL.md)<br>
 
+[4. CarPlay with a Carlinkit dongle](documentation/CARPLAY.md)<br>
+
+---
+
+## CarPlay
+
+The board has no Apple MFi authentication chip, which CarPlay needs. A Carlinkit dongle on the USB-A port can provide one:
+
+- Flash it with [LIVI Link](https://github.com/f-io/LIVI/blob/main/LIVI-LINK.md).
+- Run [install-virtual-i2c.sh](software/scripts/install-virtual-i2c.sh) on the Raspberry Pi, so that the NavBridge app finds the dongle's chip.
+
+The full procedure is in [CarPlay with a Carlinkit dongle](documentation/CARPLAY.md).
+
 ---
 
 ## Project Status

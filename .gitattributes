@@ -1,0 +1,4 @@
+# Archives and their checksums are stored byte for byte.
+*.tar.gz binary
+software/release/SHA256SUMS text eol=lf
+software/scripts/*.sh text eol=lf
