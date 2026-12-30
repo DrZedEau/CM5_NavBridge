@@ -1,5 +1,24 @@
 # CM5 NavBridge
 
+> [!IMPORTANT]
+> **This repository is archived.** For the new board, go to the [NavBridge_CM4](https://github.com/DrZedEau/NavBridge_CM4) repository.
+
+## If you own this board
+
+You can still run the current NavBridge app on a rev 0.3 board:
+
+1. **Download the archive** [NavBridge-CM5-Trixie-dd99023370-v0.5.0-beta-r3.tar.gz](software/release/NavBridge-CM5-Trixie-dd99023370-v0.5.0-beta-r3.tar.gz) and copy it to the Raspberry Pi, on a fresh Raspberry Pi OS Lite Trixie 64-bit.
+2. **Install it and flash the new firmware.** Extract the archive and run `./setup.sh`, with the board on USB-C power. When the installer asks for it, press and release the MCU RESET switch (SW4) to enter the bootloader, then type `FLASH`. Restart the Raspberry Pi at the end. See [all the commands](documentation/FLASH.md#install-the-navbridge-app).
+
+If you use CarPlay, you also need a Carlinkit dongle, because this board has no Apple authentication chip:
+
+3. **Flash the dongle with LIVI Link.** Follow [the dongle guide](documentation/CARPLAY.md#1-flash-the-dongle-with-livi-link), with the board powered through its car connector.
+4. **Run the script** [install-virtual-i2c.sh](software/scripts/install-virtual-i2c.sh) on the Raspberry Pi with `sudo bash install-virtual-i2c.sh`. NavBridge then finds the dongle's chip. See [the script's guide](documentation/CARPLAY.md#3-install-the-virtual-i2c-bus).
+
+---
+
+## About the board
+
 A Raspberry Pi Compute Module 5 carrier board designed for BMW E-Series vehicles equipped with the OEM navigation system (E46, E39, E85, and similar platforms).
 
 The CM5 NavBridge installs inline between the factory wiring harness and the BMW MK3/MK4 navigation module, allowing a Raspberry Pi CM5 to integrate with the original infotainment system while preserving the OEM look and functionalities.
@@ -80,17 +99,6 @@ documentation/ Installation and project documentation
 [3. Install the NavBridge](documentation/INSTALL.md)<br>
 
 [4. CarPlay with a Carlinkit dongle](documentation/CARPLAY.md)<br>
-
----
-
-## CarPlay
-
-The board has no Apple MFi authentication chip, which CarPlay needs. A Carlinkit dongle on the USB-A port can provide one:
-
-- Flash it with [LIVI Link](https://github.com/f-io/LIVI/blob/main/LIVI-LINK.md).
-- Run [install-virtual-i2c.sh](software/scripts/install-virtual-i2c.sh) on the Raspberry Pi, so that the NavBridge app finds the dongle's chip.
-
-The full procedure is in [CarPlay with a Carlinkit dongle](documentation/CARPLAY.md).
 
 ---
 
